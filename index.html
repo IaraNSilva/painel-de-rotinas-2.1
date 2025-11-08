@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel de Rotinas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <h1>Painel de Rotinas</h1>
+      <div class="controls">
+        <button id="prevBtn">« Mês anterior</button>
+        <button id="todayBtn">Hoje</button>
+        <button id="nextBtn">Próximo mês »</button>
+        <div class="modeWrap">
+          <label>CONTROLAR (sexta):</label>
+          <select id="controlarMode">
+            <option value="auto">automático</option>
+            <option value="even">semanas PAR</option>
+            <option value="odd">semanas ÍMPAR</option>
+          </select>
+        </div>
+        <button id="setBaseBtn" title="Lembrete sobre sextas PAR/ÍMPAR">Definir sexta base</button>
+        <span id="baseInfo" class="muted"></span>
+      </div>
+      <div class="extras">
+        <button id="pendingBtn">Pendências</button>
+        <button id="exportBtn">Exportar histórico</button>
+        <label class="importLabel">
+          Importar
+          <input type="file" id="importInput" accept="application/json" />
+        </label>
+      </div>
+    </header>
+
+    <main class="gridWrap">
+      <section class="calendar">
+        <div id="monthTitle" class="month"></div>
+        <div class="dow">
+          <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section class="tasks">
+        <h2 id="dayTitle">—</h2>
+        <div id="taskList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal pendências -->
+  <div id="pendingBackdrop" class="modalBackdrop hidden"></div>
+  <div id="pendingModal" class="modal hidden">
+    <div class="mHead">
+      <h3>Pendências</h3>
+      <button id="closePending">✕</button>
+    </div>
+    <div class="mBar">
+      <span>Período:</span>
+      <button class="rangeBtn" data-range="7">Últimos 7 dias</button>
+      <button class="rangeBtn" data-range="30">Últimos 30 dias</button>
+      <button class="rangeBtn" data-range="month">Mês atual</button>
+      <span class="muted" id="rangeInfo"></span>
+    </div>
+    <div id="pendingList" class="pendingList"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
